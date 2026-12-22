@@ -30,6 +30,3 @@ All documentation: [docs/](docs/README.md)
 - About 2 GB of memory, and a few GB of disk for scan results.
 - Outbound HTTPS to `graph.microsoft.com`, `login.microsoftonline.com` and `<your tenant>.sharepoint.com`.
 
-## Contributing
-
-See [docs/dev/](docs/dev/README.md) to build, test and change SODA.
