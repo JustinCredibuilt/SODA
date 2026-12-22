@@ -1,0 +1,47 @@
+# SODA in one container, for any computer or server with Docker. Guide: docs/install/docker.md
+#
+#   cp soda.env.example soda.env              settings, no secrets
+#   export SODA_CERT_FILE=/run/soda/scanner.pem    the scanner's certificate, outside this folder
+#   docker compose up -d --build                   http://localhost:8080
+#   SODA_DOMAIN=soda.example.com docker compose --profile https up -d --build    with HTTPS, for other people
+#
+# Just want to look around? docker compose -f deploy/compose.demo.yml up --build
+name: soda
+
+services:
+  soda:
+    build: .
+    image: soda:latest
+    restart: unless-stopped
+    environment:
+      SODA_ENV_FILE: /etc/soda/soda.env
+      SODA_SCANNER_AUTH: certificate
+      SODA_CERT_PATH: /run/secrets/scanner_cert
+    secrets: [scanner_cert]
+    volumes:
+      - soda-data:/data
+      - ./soda.env:/etc/soda/soda.env:ro
+    ports:
+      - "127.0.0.1:8080:8080"   # this computer only; other people come in through https below
+    read_only: true
+    tmpfs: ["/tmp:uid=65532,gid=65532,mode=700"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  https:
+    image: caddy:2
+    profiles: [https]
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${SODA_DOMAIN:-localhost} --to soda:8080
+    ports: ["80:80", "443:443"]
+    volumes:
+      - caddy-data:/data
+    depends_on: [soda]
+
+secrets:
+  scanner_cert:
+    file: ${SODA_CERT_FILE:?Set SODA_CERT_FILE to the PEM with the scanner certificate and key (docs/credentials.md)}
+
+volumes:
+  soda-data:
+  caddy-data:

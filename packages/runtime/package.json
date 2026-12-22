@@ -1,0 +1,17 @@
+{
+  "name": "@soda/runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@soda/core": "workspace:*",
+    "@soda/adapters": "workspace:*",
+    "@soda/service": "workspace:*",
+    "@soda/scanner": "workspace:*",
+    "zod": "^4.1.0",
+    "@azure/identity": "^4.10.0"
+  }
+}

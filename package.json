@@ -1,0 +1,53 @@
+{
+  "name": "soda",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "soda": "tsx apps/cli/src/main.ts",
+    "api": "tsx apps/api/src/main.ts",
+    "mcp": "tsx apps/mcp/src/main.ts",
+    "collector": "tsx apps/collector/src/main.ts",
+    "build": "pnpm --filter @soda/web build && node tools/build.mjs",
+    "bench": "tsx tools/bench.ts",
+    "web": "pnpm --filter @soda/web dev",
+    "package": "pnpm build && node tools/package.mjs",
+    "check:secrets": "node tools/check-secrets.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "@soda/adapters": "workspace:^",
+    "@soda/api": "workspace:^",
+    "@soda/core": "workspace:^",
+    "@soda/graph": "workspace:^",
+    "@soda/mcp": "workspace:^",
+    "@soda/runtime": "workspace:^",
+    "@soda/scanner": "workspace:^",
+    "@soda/service": "workspace:^",
+    "@types/node": "^22.10.0",
+    "azurite": "^3.35.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "jose": "^6.1.0",
+    "tsx": "^4.23.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "@duckdb/node-bindings"
+    ],
+    "overrides": {
+      "@hono/node-server": "^2.1.3"
+    }
+  }
+}

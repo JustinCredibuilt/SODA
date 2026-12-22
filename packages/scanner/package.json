@@ -1,0 +1,16 @@
+{
+  "name": "@soda/scanner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@duckdb/node-api": "2.0.1-r.1",
+    "@soda/core": "workspace:*",
+    "@soda/graph": "workspace:*",
+    "croner": "^9",
+    "zod": "^4.1.0"
+  }
+}
