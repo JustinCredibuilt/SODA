@@ -1,0 +1,15 @@
+{
+  "name": "@soda/collector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@soda/core": "workspace:*",
+    "@soda/scanner": "workspace:*",
+    "@soda/adapters": "workspace:*",
+    "@soda/runtime": "workspace:*"
+  }
+}

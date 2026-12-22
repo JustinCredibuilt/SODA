@@ -1,0 +1,19 @@
+{
+  "name": "@soda/adapters",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@azure/data-tables": "^13.3.0",
+    "@azure/identity": "^4.10.0",
+    "@azure/keyvault-certificates": "^4.11.0",
+    "@azure/keyvault-keys": "^4.11.0",
+    "@azure/storage-blob": "^12.28.0",
+    "@azure/storage-queue": "^12.27.0",
+    "@duckdb/node-api": "2.0.1-r.1",
+    "@soda/core": "workspace:*"
+  }
+}

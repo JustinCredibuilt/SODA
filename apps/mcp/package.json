@@ -1,0 +1,17 @@
+{
+  "name": "@soda/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@soda/core": "workspace:*",
+    "@soda/service": "workspace:*",
+    "@soda/adapters": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "zod": "^4.1.0",
+    "@soda/runtime": "workspace:*"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@soda/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@soda/core": "workspace:*",
+    "@soda/service": "workspace:*",
+    "@soda/adapters": "workspace:*",
+    "@soda/scanner": "workspace:*",
+    "commander": "^14.0.0",
+    "zod": "^4.1.0",
+    "@soda/runtime": "workspace:*",
+    "@soda/mcp": "workspace:*",
+    "@soda/api": "workspace:*"
+  },
+  "bin": {
+    "soda": "./src/main.ts"
+  }
+}

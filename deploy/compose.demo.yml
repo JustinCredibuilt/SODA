@@ -1,0 +1,19 @@
+# Demo with invented data: no Microsoft 365, no sign-in, no secrets.
+#   docker compose -f deploy/compose.demo.yml up --build
+#   http://localhost:8080 → Scans → New scan
+name: soda-demo
+
+services:
+  soda:
+    build: ..
+    image: soda:latest
+    environment:
+      SODA_SOURCE: synthetic
+      SODA_SYNTHETIC_ITEMS: "200000"
+      SODA_DEV_AUTH_ROLE: admin
+      SODA_DEV_AUTH_ALLOW_NETWORK: "true"   # safe only because the port below is published on localhost
+    volumes: ["soda-demo-data:/data"]
+    ports: ["127.0.0.1:8080:8080"]
+
+volumes:
+  soda-demo-data:

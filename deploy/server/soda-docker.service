@@ -1,0 +1,28 @@
+# Starts docker-compose.yml on a Linux server and hands it the certificate from memory.
+# The decrypted certificate only ever exists in /run (RAM). Install steps: docs/install/docker.md
+[Unit]
+Description=SODA (Docker)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/soda
+Environment=SODA_CERT_FILE=/run/soda/scanner.pem
+RuntimeDirectory=soda
+RuntimeDirectoryMode=0700
+UMask=0077
+
+# On your own server: certificate encrypted for this machine with systemd-creds.
+ExecStartPre=/usr/bin/systemd-creds decrypt --name=scanner.pem /etc/soda/scanner.pem.cred /run/soda/scanner.pem
+# On AWS, use this line instead (needs the AWS CLI and an instance role that may read the secret):
+#ExecStartPre=/bin/sh -c 'aws secretsmanager get-secret-value --secret-id soda/scanner --query SecretString --output text > /run/soda/scanner.pem'
+
+ExecStartPre=/bin/chown 65532:65532 /run/soda/scanner.pem
+ExecStart=/usr/bin/docker compose up -d --force-recreate
+ExecStop=/usr/bin/docker compose down
+
+[Install]
+WantedBy=multi-user.target

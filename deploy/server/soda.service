@@ -1,0 +1,37 @@
+# SODA on a Linux server without Docker. Install steps: docs/install/linux.md
+[Unit]
+Description=SODA - SharePoint and OneDrive Assessment
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=soda
+Group=soda
+ExecStart=/opt/soda/soda start
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=20
+
+StateDirectory=soda
+StateDirectoryMode=0700
+Environment=SODA_HOME=/var/lib/soda
+Environment=SODA_ENV_FILE=/etc/soda/soda.env
+
+# The certificate is stored encrypted for this machine. systemd decrypts it in memory at start,
+# for this service only.
+LoadCredentialEncrypted=scanner.pem:/etc/soda/scanner.pem.cred
+Environment=SODA_SCANNER_AUTH=certificate
+Environment=SODA_CERT_PATH=%d/scanner.pem
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateMounts=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+
+[Install]
+WantedBy=multi-user.target

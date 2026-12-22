@@ -1,0 +1,16 @@
+# Adds Tailscale to docker-compose.yml and closes the local port: SODA is only on your tailnet.
+#   export TS_AUTHKEY_FILE=/run/soda/tailscale.key
+#   docker compose -f docker-compose.yml -f deploy/compose.tailscale.yml up -d --build
+# Guide: docs/tailscale.md
+services:
+  soda:
+    ports: !reset []
+    environment:
+      SODA_TAILSCALE_HOSTNAME: ${SODA_TAILSCALE_HOSTNAME:-soda}
+      SODA_TAILSCALE_TAG: ${SODA_TAILSCALE_TAG:-}
+      TS_AUTHKEY: file:/run/secrets/ts_authkey
+    secrets: [scanner_cert, ts_authkey]
+
+secrets:
+  ts_authkey:
+    file: ${TS_AUTHKEY_FILE:?Set TS_AUTHKEY_FILE to the file with the Tailscale auth key (docs/tailscale.md)}
